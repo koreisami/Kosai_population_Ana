@@ -34,6 +34,11 @@ src/CreateTSData_Kosai_Dataに入り以下で実行可能です
 ### 実行結果
 data フォルダに結合データなどが生成されます
 
+## 98.連絡先
+* Souichirou Ishikawa
+  * e-mail : souichirho@gmail.com
+  * blog: https://note.com/isamin_abc
+
 
 ## 99. 知的財産
 本ソリューションはふじのくにオープンデータカタログ内の[湖西市　人口統計データ](https://opendata.pref.shizuoka.jp/dataset/fuji-892.html)のデータを改変して作成したものです。
