@@ -26,6 +26,8 @@ def main() -> None:
     download_files = core.get_kosai_data.cleaning_kosai_conbine(download_files)
     core.get_kosai_data.export_data_parquet(
         download_files, "..//..//data//conbine_ts_kosai_population.parquet")
+    core.get_kosai_data.export_data_csv(
+        download_files, "..//..//data//conbine_ts_kosai_population.csv")
 
 
 if __name__ == '__main__':

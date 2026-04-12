@@ -8,14 +8,15 @@ def get_URL_List_population(res_webapi: dict) -> pd.DataFrame:
 
     Parameters
     ----------
+
     res_webapi : dict
-        _description_
         データカタログから取得したレスポンス（辞書型）
         中身はJSONになっている
+
     Returns
     -------
     pd.DataFrame
-        _description_
+
         対象のURL一覧
         あとからquery をかけたいのでDataFrame で作成
     """
@@ -44,15 +45,16 @@ def get_URL_List_population(res_webapi: dict) -> pd.DataFrame:
 def get_start_end_month(ser: pd.Series) -> pd.Series:
     """_summary_
         Serise内のファイル名より、データの開始月と終了月を取得
+
     Parameters
     ----------
     ser : pd.Series
-        _description_
         入力Serise
+
     Returns
     -------
+
     pd.Series
-        _description
         開始月と終了月が追加されたSerise_
     """
 
@@ -77,15 +79,17 @@ def get_start_end_month(ser: pd.Series) -> pd.Series:
 def create_ts_data_from_urls(ser: pd.Series) -> pd.DataFrame:
     """_summary_
     URLリストからデータをダウンロードし結合データを作成する
+
     Parameters
     ----------
     ser : pd.Series
-        _description_
         URLのリスト（Serise 型）
+
     Returns
     -------
+
     pd.DataFrame
-        _description_
+        結合データ
     """
     # データフレームの初期化
     ret_df = pd.DataFrame()
@@ -103,15 +107,16 @@ def create_ts_data_from_urls(ser: pd.Series) -> pd.DataFrame:
 def download_data_file_population(urls_df: pd.DataFrame) -> dict:
     """_summary_
     WebAPI で取得されたデータをもとに、対象のデータを選択しダウンロードする
+
     Parameters
     ----------
+
     urls_df : pd.DataFrame
-        _description_
-    WebAPI で取得したデータ
+        WebAPI で取得したデータ
+
     Returns
     -------
     dict
-        _description_
         人口の時系列データ
     """
     print("データダウンロード開始")
@@ -136,18 +141,23 @@ def cleaning_kosai_conbine(df_kosai_ts_raw: pd.DataFrame) -> pd.DataFrame:
      * 不要なカラムの削除
      * ディメンションのマスタ化
      * 型の厳密な定義 
+
     Parameters
     ----------
+
     df_kosai_ts_raw : pd.DataFrame
-        _description_
         データクレンジング前のデータ
+
     Returns
     -------
     pd.DataFrame
-        _description_
         クレンジング後のデータ
     """
     ret_df = df_kosai_ts_raw
+
+    # クレンジング前のデータもCSVで出力する
+    not_clean_data = df_kosai_ts_raw
+
     # 和暦は使わないので削除
     ret_df.drop("基準日和暦", axis=1, inplace=True)
 
@@ -170,6 +180,7 @@ def cleaning_kosai_conbine(df_kosai_ts_raw: pd.DataFrame) -> pd.DataFrame:
         "住民計": 'Int64'
     }
     ret_df = ret_df.astype(value_type_define)
+    not_clean_data = not_clean_data.astype(value_type_define)
 
     # マスター化
     # 地区マスタ
@@ -200,6 +211,9 @@ def cleaning_kosai_conbine(df_kosai_ts_raw: pd.DataFrame) -> pd.DataFrame:
         index=False,
         engine="pyarrow"
     )
+
+    not_clean_data.to_csv("..//..//data//simple_combine.csv",
+                          index=False)
     return ret_df
 
 
@@ -207,16 +221,34 @@ def export_data_parquet(export_df: pd.DataFrame,
                         export_path: str) -> None:
     """_summary_
     データをparquet ファイルに書き出します
+
     Parameters
     ----------
     export_df : pd.DataFrame
-        _description_
         書き出す対象のデータフレーム
+
     export_path : str
-        _description_
         書き出し先のパス（ファイル名）
     """
     print("結合データをエクスポートします")
     export_df.to_parquet(path=export_path,
                          index=False,
                          engine="pyarrow")
+
+
+def export_data_csv(export_df: pd.DataFrame,
+                    export_path: str) -> None:
+    """_summary_
+    CSVファイルに書き出します
+    ----------
+
+    Parameters
+
+    export_df : pd.DataFrame
+        書き出す対象のデータフレーム
+
+    export_path : str
+        書き出し先のパス
+    """
+    print("CSVファイルに書き出しをします")
+    export_df.to_csv(export_path, index=False)

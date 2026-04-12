@@ -11,16 +11,14 @@ def get_data_from_fujinokuni_datacatalog(url: str,
     Parameters
     ----------
     url : str
-        _description_
         API公開URL
+
     id : str
-        _description_
         API公開ID
 
     Returns
     -------
     dict
-        _description_
         API の返し（辞書型）
     """
     print("データカタログからAPI経由で取得開始")
