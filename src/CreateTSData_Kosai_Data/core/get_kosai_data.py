@@ -211,8 +211,8 @@ def cleaning_kosai_conbine(df_kosai_ts_raw: pd.DataFrame) -> pd.DataFrame:
         index=False,
         engine="pyarrow"
     )
-
-    not_clean_data.to_csv("..//..//data//simple_combine.csv",
+    # 単純結合ファイル
+    not_clean_data.to_csv("..//..//data//jp_shizuoka_kosai_tokei_area_age_201510-202602.CSV",
                           index=False)
     return ret_df
 
